@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Classic Pinoy Snacks - Fetch API (Kym)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px auto;
+      max-width: 1000px;
+      background-color: #fff9f3;
+      text-align: center;
+    }
+    h1 {
+      color: #ff6a00;
+    }
+    .snack-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    form {
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 16px;
+      background: #fff;
+      width: 280px;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+    }
+    img {
+      width: 240px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    input {
+      padding: 6px;
+      margin: 5px 0;
+      width: 80%;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background: #ff7b00;
+      color: white;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+    button:hover {
+      background: #ff9b35;
+    }
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🍪 Classic Pinoy Snacks (Kym)</h1>
+  <p>Enter your cash and quantity. Enjoy Snacks! </p>
+
+  <div class="snack-container">
+
+    <!-- Snack 1 -->
+    <form>
+      <img src="chickadees.jpeg" alt="Chickadees">
+      <h3>Chickadees</h3>
+      <p>₱25 each</p>
+      <input type="number" id="cash1" placeholder="Enter cash" required><br>
+      <input type="number" id="qty1" placeholder="Enter quantity" required><br>
+      <button type="button" onclick="sendOrder('Chickadees', 25, 'cash1', 'qty1', 'result1')">Buy</button>
+      <div id="result1" class="result"></div>
+    </form>
+
+    <!-- Snack 2 -->
+    <form>
+      <img src="pompoms.jpeg" alt="Pompoms">
+      <h3>Pompoms</h3>
+      <p>₱20 each</p>
+      <input type="number" id="cash2" placeholder="Enter cash" required><br>
+      <input type="number" id="qty2" placeholder="Enter quantity" required><br>
+      <button type="button" onclick="sendOrder('Pompoms', 20, 'cash2', 'qty2', 'result2')">Buy</button>
+      <div id="result2" class="result"></div>
+    </form>
+
+    <!-- Snack 3 -->
+    <form>
+      <img src="cheezballs.webp" alt="Planters Cheez Balls">
+      <h3>Planters Cheez Balls</h3>
+      <p>₱30 each</p>
+      <input type="number" id="cash3" placeholder="Enter cash" required><br>
+      <input type="number" id="qty3" placeholder="Enter quantity" required><br>
+      <button type="button" onclick="sendOrder('Planters Cheez Balls', 30, 'cash3', 'qty3', 'result3')">Buy</button>
+      <div id="result3" class="result"></div>
+    </form>
+
+  </div>
+
+  <script>
+    function sendOrder(snack, price, cashId, qtyId, resultId) {
+      const cash = document.getElementById(cashId).value;
+      const qty = document.getElementById(qtyId).value;
+      const resultDiv = document.getElementById(resultId);
+
+      fetch('snacks_api.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ snack, price, cash, qty })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          resultDiv.innerHTML = `✅ ${data.message}<br>💰 Change: ₱${data.change}`;
+          resultDiv.style.color = "green";
+        } else {
+          resultDiv.innerHTML = `❌ ${data.message}`;
+          resultDiv.style.color = "red";
+        }
+      })
+      .catch(err => {
+        resultDiv.innerHTML = "⚠️ Error connecting to PHP API.";
+        resultDiv.style.color = "red";
+      });
+    }
+  </script>
+
+</body>
+</html>
